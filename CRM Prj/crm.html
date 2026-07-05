@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ro">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Nova CRM</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="crm.css">
+    </head>
+    <body>
+        <div class="app">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="brand">
+                    <div class="brand-mark">N</div>
+                    <div class="brand-text">
+                        <span class="brand-name">Nova</span>
+                        <span class="brand-sub">CRM Suite</span>
+                    </div>
+                </div>
+
+                <nav class="nav">
+                    <span class="nav-label">Meniu</span>
+                    <a class="nav-item active" href="#"><span class="ico">◐</span> Pipeline</a>
+                    <a class="nav-item" href="#"><span class="ico">☰</span> Contacte</a>
+                    <a class="nav-item" href="#"><span class="ico">✦</span> Activități</a>
+                    <a class="nav-item" href="#"><span class="ico">▤</span> Rapoarte</a>
+                    <a class="nav-item" href="#"><span class="ico">✉</span> Mesaje <span class="badge-dot">3</span></a>
+                    <span class="nav-label">Cont</span>
+                    <a class="nav-item" href="#"><span class="ico">⚙</span> Setări</a>
+                </nav>
+
+                <div class="upgrade">
+                    <div class="upgrade-glow"></div>
+                    <p class="upgrade-title">Trecere la Pro</p>
+                    <p class="upgrade-text">Automatizări nelimitate și rapoarte avansate.</p>
+                    <button class="upgrade-btn">Upgrade ✨</button>
+                </div>
+
+                <div class="me">
+                    <div class="avatar" style="--a:#6366f1;--b:#a855f7">AM</div>
+                    <div class="me-text">
+                        <span class="me-name">Ana Munteanu</span>
+                        <span class="me-role">Sales Manager</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main -->
+            <main class="main">
+                <header class="topbar">
+                    <div class="title-block">
+                        <h1>Pipeline vânzări</h1>
+                        <p class="subtitle">Bună, Ana 👋 Ai <strong id="hotCount">4</strong> lead-uri care așteaptă un follow-up astăzi.</p>
+                    </div>
+                    <div class="top-actions">
+                        <div class="search">
+                            <span class="search-ico">⌕</span>
+                            <input id="search" type="text" placeholder="Caută lead sau companie…">
+                        </div>
+                        <button class="btn-primary" id="openAdd">+ Lead nou</button>
+                    </div>
+                </header>
+
+                <!-- KPI cards -->
+                <section class="kpis">
+                    <div class="kpi">
+                        <div class="kpi-top">
+                            <span class="kpi-ico" style="--k:#6366f1">◈</span>
+                            <span class="kpi-trend up">▲ 12%</span>
+                        </div>
+                        <span class="kpi-value" id="kpiLeads">0</span>
+                        <span class="kpi-label">Lead-uri active</span>
+                    </div>
+                    <div class="kpi">
+                        <div class="kpi-top">
+                            <span class="kpi-ico" style="--k:#10b981">€</span>
+                            <span class="kpi-trend up">▲ 8%</span>
+                        </div>
+                        <span class="kpi-value" id="kpiValue">€0</span>
+                        <span class="kpi-label">Valoare pipeline</span>
+                    </div>
+                    <div class="kpi">
+                        <div class="kpi-top">
+                            <span class="kpi-ico" style="--k:#f59e0b">✓</span>
+                            <span class="kpi-trend up">▲ 5%</span>
+                        </div>
+                        <span class="kpi-value" id="kpiWon">0</span>
+                        <span class="kpi-label">Câștigate luna asta</span>
+                    </div>
+                    <div class="kpi">
+                        <div class="kpi-top">
+                            <span class="kpi-ico" style="--k:#ec4899">◑</span>
+                            <span class="kpi-trend down">▼ 2%</span>
+                        </div>
+                        <span class="kpi-value" id="kpiRate">0%</span>
+                        <span class="kpi-label">Rată conversie</span>
+                    </div>
+                </section>
+
+                <!-- Kanban board -->
+                <section class="board" id="board"></section>
+            </main>
+        </div>
+
+        <!-- Add lead modal -->
+        <div class="modal-backdrop" id="modal">
+            <div class="modal">
+                <div class="modal-head">
+                    <h2>Adaugă un lead nou</h2>
+                    <button class="modal-close" id="closeAdd">✕</button>
+                </div>
+                <form id="addForm" class="modal-form">
+                    <label>Nume contact
+                        <input name="name" required placeholder="ex. Maria Ionescu">
+                    </label>
+                    <label>Companie
+                        <input name="company" required placeholder="ex. Lumina Media SRL">
+                    </label>
+                    <div class="row">
+                        <label>Valoare (€)
+                            <input name="value" type="number" min="0" required placeholder="4500">
+                        </label>
+                        <label>Etapă
+                            <select name="stage">
+                                <option value="new">Lead nou</option>
+                                <option value="contacted">Contactat</option>
+                                <option value="offer">Ofertă trimisă</option>
+                                <option value="won">Câștigat</option>
+                            </select>
+                        </label>
+                    </div>
+                    <label>Sursă
+                        <select name="tag">
+                            <option value="Instagram">Instagram</option>
+                            <option value="Referral">Referral</option>
+                            <option value="Website">Website</option>
+                            <option value="Cold call">Cold call</option>
+                        </select>
+                    </label>
+                    <div class="modal-actions">
+                        <button type="button" class="btn-ghost" id="cancelAdd">Anulează</button>
+                        <button type="submit" class="btn-primary">Salvează lead</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="toast" id="toast"></div>
+
+        <script src="crm.js"></script>
+    </body>
+</html>
