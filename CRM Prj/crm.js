@@ -1,5 +1,5 @@
 /* ---------------------------------------------------------------
-   Nova CRM — demo template (vanilla JS)
+   FlowStone CRM — demo template (vanilla JS)
    Pipeline Kanban cu drag & drop, KPI live, adăugare & căutare lead.
    Datele sunt doar în memorie (demo pentru prezentare).
 ----------------------------------------------------------------*/
