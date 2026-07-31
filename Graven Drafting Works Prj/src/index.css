@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #0c0f13;
+  color: #fff;
+}
+
+body {
+  font-family: 'Inter Tight', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+.font-mono-label {
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* Drawn hairline rules */
+.rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(154, 164, 174, 0.8), transparent);
+  transform-origin: left;
+}
+
+.rule-v {
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgba(154, 164, 174, 0.65), transparent);
+}
+
+.dim-label {
+  color: #9aa4ae;
+  font-family: 'IBM Plex Mono', monospace;
+  letter-spacing: 0.28em;
+}
+
+.blueprint-grid {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(154, 164, 174, 0.5) 0px,
+      rgba(154, 164, 174, 0.5) 1px,
+      transparent 1px,
+      transparent 40px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(154, 164, 174, 0.5) 0px,
+      rgba(154, 164, 174, 0.5) 1px,
+      transparent 1px,
+      transparent 40px
+    );
+}
+
+/* Reusable liquid-glass surface */
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.01);
+  background-blend-mode: luminosity;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: none;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0.15) 20%,
+    rgba(255, 255, 255, 0) 40%,
+    rgba(255, 255, 255, 0) 60%,
+    rgba(255, 255, 255, 0.15) 80%,
+    rgba(255, 255, 255, 0.45) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+@keyframes blurFadeUp {
+  from {
+    opacity: 0;
+    filter: blur(20px);
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+.animate-blur-fade-up {
+  opacity: 0;
+  animation: blurFadeUp 1.1s ease-out forwards;
+}
+
+@keyframes drawLine {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-draw-line {
+  transform: scaleX(0);
+  animation: drawLine 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes chevronBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+.animate-chevron-bounce {
+  animation: chevronBounce 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-blur-fade-up {
+    animation: none;
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+  .animate-draw-line {
+    animation: none;
+    transform: scaleX(1);
+  }
+  .animate-chevron-bounce {
+    animation: none;
+  }
+}
